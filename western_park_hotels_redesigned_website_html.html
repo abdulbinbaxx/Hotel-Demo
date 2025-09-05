@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Western Park Hotels — Luxury in Auchi</title>
+  <meta name="description" content="Western Park Hotels — Luxury accommodation, pool, restaurant and event spaces in Auchi, Edo State, Nigeria.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220cc;
+      --accent: linear-gradient(135deg,#ff7a18 0%,#af002d 50%,#33001b 100%);
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.06);
+      --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#e6eef6;background:radial-gradient(1200px 600px at 10% 10%, rgba(255,122,24,0.06), transparent 8%), linear-gradient(180deg,#071028 0%, #051124 100%);}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;box-shadow:0 6px 24px rgba(163,40,75,0.18)}
+    nav{display:flex;gap:18px;align-items:center}
+    .btn{background:var(--accent);padding:10px 18px;border-radius:12px;color:white;font-weight:600;box-shadow:0 8px 24px rgba(163,40,75,0.18)}
+    .ghost{padding:8px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:stretch;margin-top:18px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:34px;backdrop-filter: blur(6px);box-shadow:0 12px 40px rgba(2,6,23,0.6);}
+    .eyebrow{color:#ffb8a8;font-weight:700;display:inline-block;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(255,122,24,0.12), rgba(175,0,45,0.06));}
+    h1{font-size:34px;margin:18px 0 8px;line-height:1.05}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .features{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .feature{background:var(--glass);padding:12px 14px;border-radius:12px;font-weight:600}
+
+    /* Booking card */
+    .book{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:20px;border-radius:16px;box-shadow:inset 0 -2px 12px rgba(0,0,0,0.35)}
+    .book label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    .book input,.book select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff;margin-bottom:10px}
+    .book .row{display:flex;gap:10px}
+
+    /* Rooms grid */
+    .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0}
+    .room{border-radius:14px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    .room .media{height:160px;background-size:cover;background-position:center}
+    .room .meta{padding:12px}
+    .price{font-weight:800}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;flex-wrap:wrap;margin-bottom:34px}
+    .gallery .big{height:380px;border-radius:14px;background-size:cover;background-position:center}
+    .gallery .stack{display:grid;gap:12px}
+    .thumb{height:184px;border-radius:12px;background-size:cover;background-position:center}
+
+    /* Amenities */
+    .amenities{display:flex;gap:12px;flex-wrap:wrap}
+    .amenity{flex:0 0 30%;background:var(--glass);padding:14px;border-radius:12px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .contact-card{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+
+    footer{margin-top:40px;padding:22px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.03)}
+
+    /* Responsive */
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}.rooms{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr;}.contact-grid{grid-template-columns:1fr}}
+    @media (max-width:640px){.rooms{grid-template-columns:1fr}}
+
+    /* Small touches */
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700}
+
+    /* lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(2,6,23,0.85);display:flex;align-items:center;justify-content:center;z-index:50;opacity:0;pointer-events:none;transition:all .18s}
+    .lightbox.show{opacity:1;pointer-events:auto}
+    .lightbox img{max-width:92%;max-height:86%;border-radius:10px}
+
+    /* subtle animation */
+    .float{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    /* Chatbot styles */
+    #chatbot-icon {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--accent);
+      color: #fff;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      cursor: pointer;
+      z-index: 100;
+      transition: background 0.2s;
+    }
+    #chatbot-icon:hover { background: #af002d; }
+
+    #chatbot-window {
+      position: fixed;
+      bottom: 96px;
+      right: 28px;
+      width: 320px;
+      max-width: 94vw;
+      background: #10192b;
+      color: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+      display: none;
+      flex-direction: column;
+      z-index: 101;
+      overflow: hidden;
+      font-family: Inter, Arial, sans-serif;
+    }
+    #chatbot-window.show { display: flex; }
+    #chatbot-header {
+      background: var(--accent);
+      padding: 12px 16px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #chatbot-messages {
+      padding: 14px;
+      flex: 1;
+      min-height: 120px;
+      max-height: 260px;
+      overflow-y: auto;
+      font-size: 15px;
+    }
+    #chatbot-form {
+      display: flex;
+      border-top: 1px solid #222b3a;
+      background: #10192b;
+    }
+    #chatbot-input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      background: transparent;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+    #chatbot-form button {
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      padding: 0 18px;
+      font-weight: 700;
+      border-radius: 0 0 16px 0;
+      cursor: pointer;
+    }
+    .chatbot-msg { margin-bottom: 10px; }
+    .chatbot-msg.user { text-align: right; color: #ffb8a8; }
+    .chatbot-msg.bot { text-align: left; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img class="logo" src="western_park_hotel_logo.png" alt="Western Park Hotel Logo" style="width:56px;height:56px;border-radius:12px;object-fit:cover;background:none;box-shadow:0 6px 24px rgba(163,40,75,0.18)">
+        <div>
+          <div style="font-weight:800">Western Park Hotels</div>
+          <div style="font-size:13px;color:var(--muted)">Auchi, Edo State • Luxury • Events • Dining</div>
+        </div>
+      </div>
+      <nav>
+        <a class="ghost" href="#rooms">Rooms</a>
+        <a class="ghost" href="#amenities">Amenities</a>
+        <a class="ghost" href="#gallery">Gallery</a>
+        <a class="ghost" href="#contact">Contact</a>
+        <a class="btn" href="#book">Book Now</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <span class="eyebrow">New — Refurbished Suites</span>
+        <h1>Experience serenity and modern luxury in the heart of Auchi</h1>
+        <p class="lead">Western Park Hotels blends warm Nigerian hospitality with contemporary comfort — ideal for weekend getaways, business stays and events. Pool, restaurant, conference spaces &amp; free Wi‑Fi.</p>
+
+        <div class="features">
+          <div class="feature">24/7 Front Desk</div>
+          <div class="feature">Heated Swimming Pool</div>
+          <div class="feature">Event Halls &amp; Catering</div>
+          <div class="feature">Complimentary Breakfast</div>
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:12px;align-items:center">
+          <a class="btn" href="#book">Check Availability</a>
+          <a class="ghost" href="#contact">Get Directions</a>
+        </div>
+
+        <div style="margin-top:26px;display:flex;gap:14px;align-items:center">
+          <div style="background:url('https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?w=800&q=60') center/cover;height:68px;width:68px;border-radius:12px;flex:0 0 68px"></div>
+          <div>
+            <div style="font-weight:700">Lovely stay — 4.6/5</div>
+            <div style="font-size:13px;color:var(--muted)">Comfort, friendly staff &amp; excellent location</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="book" id="book">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div style="font-weight:800">Quick Booking</div>
+          <div class="pill">Best Price Guarantee</div>
+        </div>
+
+        <form id="booking-form" onsubmit="return sendBookingEmail(event)">
+          <label for="checkin">Check-in</label>
+          <input id="checkin" name="checkin" type="date" required>
+
+          <label for="checkout">Check-out</label>
+          <input id="checkout" name="checkout" type="date" required>
+
+          <label for="email">Your Email</label>
+          <input id="email" name="email" type="email" required>
+
+          <div class="row">
+            <div style="flex:1">
+              <label for="guests">Guests</label>
+              <select id="guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            </div>
+            <div style="flex:1">
+              <label for="room">Room</label>
+              <select id="room" name="room"><option>Standard</option><option>Deluxe</option><option>Suite</option></select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn" style="width:100%;margin-top:8px">Book Now</button>
+        </form>
+
+        <div style="margin-top:12px;font-size:13px;color:var(--muted)">Have a question? Call <strong>+234 803 000 0000</strong></div>
+      </aside>
+    </section>
+
+    <section id="rooms">
+      <h2 style="margin-top:28px">Our Rooms</h2>
+      <div class="rooms">
+        <article class="room">
+          <div class="media" style="background-image:url('https://images.pexels.com/photos/271618/pexels-photo-271618.jpeg?auto=compress&w=1200&q=60')"></div>
+          <div class="meta">
+            <div style="display:flex;justify-content:space-between;align-items:center"><strong>Standard Room</strong><div class="price">₦25,000</div></div>
+            <div style="color:var(--muted);font-size:13px;margin-top:8px">Comfortable double or twin beds, en-suite bathroom, free Wi‑Fi and flat-screen TV.</div>
+          </div>
+        </article>
+
+        <article class="room">
+          <div class="media" style="background-image:url('https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&w=1200&q=60')"></div>
+          <div class="meta">
+            <div style="display:flex;justify-content:space-between;align-items:center"><strong>Deluxe Room</strong><div class="price">₦40,000</div></div>
+            <div style="color:var(--muted);font-size:13px;margin-top:8px">Larger rooms with city or pool views, minibar, and premium toiletries.</div>
+          </div>
+        </article>
+
+        <article class="room">
+          <div class="media" style="background-image:url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&w=1200&q=60')"></div>
+          <div class="meta">
+            <div style="display:flex;justify-content:space-between;align-items:center"><strong>Suite</strong><div class="price">₦75,000</div></div>
+            <div style="color:var(--muted);font-size:13px;margin-top:8px">Spacious living area, king bed, personalized service and complimentary breakfast.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="amenities">
+      <h2>Amenities & Services</h2>
+      <div class="amenities">
+        <div class="amenity" style="display:flex;flex-direction:column;align-items:center;gap:10px">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&q=80" alt="Swimming Pool" style="width:100%;height:90px;object-fit:cover;border-radius:8px;"/>
+          <span>Swimming Pool</span>
+        </div>
+        <div class="amenity" style="display:flex;flex-direction:column;align-items:center;gap:10px">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Restaurant & Bar" style="width:100%;height:90px;object-fit:cover;border-radius:8px;"/>
+          <span>On‑site Restaurant & Bar</span>
+        </div>
+        <div class="amenity" style="display:flex;flex-direction:column;align-items:center;gap:10px">
+          <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?w=400&q=80" alt="Event & Conference Halls" style="width:100%;height:90px;object-fit:cover;border-radius:8px;"/>
+          <span>Event & Conference Halls</span>
+        </div>
+        <div class="amenity" style="display:flex;flex-direction:column;align-items:center;gap:10px">
+          <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=400&q=80" alt="Free Parking" style="width:100%;height:90px;object-fit:cover;border-radius:8px;"/>
+          <span>Free Parking</span>
+        </div>
+        <div class="amenity" style="display:flex;flex-direction:column;align-items:center;gap:10px">
+          <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=400&q=80" alt="Airport Transfers" style="width:100%;height:90px;object-fit:cover;border-radius:8px;"/>
+          <span>Airport Transfers</span>
+        </div>
+        <div class="amenity" style="display:flex;flex-direction:column;align-items:center;gap:10px">
+          <img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?w=400&q=80" alt="24/7 Housekeeping" style="width:100%;height:90px;object-fit:cover;border-radius:8px;"/>
+          <span>24/7 Housekeeping</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2 style="margin-top:28px">Gallery</h2>
+      <div class="gallery" style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;flex-wrap:wrap">
+        <div class="thumb" style="background-image:url('https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&w=1100&q=60')" onclick="openLight(this)"></div>
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=1100&q=60')" onclick="openLight(this)"></div>
+        <div class="thumb" style="background-image:url('https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg?auto=compress&w=1100&q=60')" onclick="openLight(this)"></div>
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1464983953574-0892a716854b?w=1100&q=60')" onclick="openLight(this)"></div>
+        <div class="thumb" style="background-image:url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&w=1100&q=60')" onclick="openLight(this)"></div>
+        <div class="thumb" style="background-image:url('https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&w=1100&q=60')" onclick="openLight(this)"></div>
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1100&q=60')" onclick="openLight(this)"></div>
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=1100&q=60')" onclick="openLight(this)"></div>
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?w=1100&q=60')" onclick="openLight(this)"></div>
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1100&q=60')" onclick="openLight(this)"></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact & Location</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <p style="margin:0 0 8px">Western Park Hotels</p>
+          <p style="margin:0 0 8px;color:var(--muted)">No. 52, Behind Otaru Palace, G.R.A. Auchi, Edo State, Nigeria</p>
+          <p style="margin:0 0 8px"><strong>Phone:</strong> +234 803 000 0000</p>
+          <p style="margin:0 0 8px"><strong>Email:</strong> info@wphotels.ng</p>
+
+          <div style="margin-top:12px">
+            <h4 style="margin:0 0 8px">Plan your event</h4>
+            <p style="margin:0;color:var(--muted)">Flexible halls for conferences, weddings and private events. Catering available.</p>
+            <a href="#book" class="btn" style="margin-top:10px;display:inline-block">Enquire Now</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <!-- Google Maps embed for No. 52, Behind Otaru Palace, G.R.A. Auchi, Edo State, Nigeria -->
+          <iframe
+            src="https://www.google.com/maps?q=No.+52,+Behind+Otaru+Palace,+G.R.A.+Auchi,+Edo+State,+Nigeria&output=embed"
+            width="100%"
+            height="240"
+            style="border:0;border-radius:10px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+
+          <div style="margin-top:12px;font-size:13px;color:var(--muted)">Check-in: 2:00 PM &nbsp;|&nbsp; Check-out: 12:00 PM</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <strong>Western Park Hotels</strong>
+          <div style="font-size:13px;color:var(--muted)">No. 52, Behind Otaru Palace, G.R.A. Auchi, Edo State, Nigeria</div>
+        </div>
+        <div style="font-size:13px;color:var(--muted)">© 2025 Western Park Hotels • All rights reserved</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLight()"><img id="lightimg" src=""></div>
+
+  <!-- Chatbot Icon and Window -->
+  <div id="chatbot-icon" onclick="toggleChatbot()" title="Chat with us">
+    💬
+  </div>
+  <div id="chatbot-window">
+    <div id="chatbot-header">
+      <span>WP Hotels Chat</span>
+      <button onclick="toggleChatbot()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">×</button>
+    </div>
+    <div id="chatbot-messages"></div>
+    <form id="chatbot-form" onsubmit="sendChatbotMessage(event)">
+      <input id="chatbot-input" type="text" placeholder="Ask a question..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    function openLight(el){
+      const bg = el.style.backgroundImage.slice(5,-2);
+      document.getElementById('lightimg').src = bg;
+      document.getElementById('lightbox').classList.add('show');
+    }
+    function closeLight(){document.getElementById('lightbox').classList.remove('show');}
+
+    function openModal(e){
+      e.preventDefault();
+      alert('Thanks — availability checked. This demo page shows the booking UI. For a real booking flow we can integrate a backend or Whatsapp/phone API.');
+    }
+
+    // set default dates (tomorrow, +1 night)
+    (function(){
+      const today = new Date();
+      const tomorrow = new Date(today.getTime()+24*60*60*1000);
+      const dd = d=>('0'+d).slice(-2);
+      document.getElementById('checkin').value = tomorrow.toISOString().slice(0,10);
+      const dayAfter = new Date(tomorrow.getTime()+24*60*60*1000);
+      document.getElementById('checkout').value = dayAfter.toISOString().slice(0,10);
+    })();
+
+    // Send booking details via email
+    function sendBookingEmail(e) {
+      e.preventDefault();
+      const form = document.getElementById('booking-form');
+      const checkin = form.checkin.value;
+      const checkout = form.checkout.value;
+      const email = form.email.value;
+      const guests = form.guests.value;
+      const room = form.room.value;
+
+      const subject = encodeURIComponent('New Booking Request from Website');
+      const body = encodeURIComponent(
+        `Booking Details:\n\n` +
+        `Check-in: ${checkin}\n` +
+        `Check-out: ${checkout}\n` +
+        `Guest Email: ${email}\n` +
+        `Guests: ${guests}\n` +
+        `Room: ${room}\n`
+      );
+
+      window.location.href = `mailto:yahayaumarabdurrahman@gmail.com?subject=${subject}&body=${body}`;
+      return false;
+    }
+
+    /* Chatbot logic */
+    const chatbotKB = [
+      { q: /room|suite|deluxe|standard/i, a: "We offer Standard, Deluxe, and Suite rooms. All include free Wi‑Fi, breakfast, and modern amenities." },
+      { q: /price|cost|rate/i, a: "Our Standard Room is ₦25,000/night, Deluxe is ₦40,000/night, and Suite is ₦75,000/night." },
+      { q: /pool|swimming/i, a: "Yes, we have a heated swimming pool available for all guests." },
+      { q: /event|conference|wedding/i, a: "We have flexible event and conference halls with catering services. Contact us for details!" },
+      { q: /check[- ]?in|check[- ]?out/i, a: "Check-in is from 2:00 PM, and check-out is by 12:00 PM." },
+      { q: /wifi|internet/i, a: "Yes, complimentary high-speed Wi‑Fi is available throughout the hotel." },
+      { q: /location|address|where/i, a: "We are located at No. 52, Behind Otaru Palace, G.R.A. Auchi, Edo State, Nigeria." },
+      { q: /contact|phone|email/i, a: "You can reach us at +234 803 000 0000 or info@wphotels.ng." },
+      { q: /breakfast|food|restaurant/i, a: "Complimentary breakfast is included. We also have an on-site restaurant and bar." },
+      { q: /parking/i, a: "Yes, we offer free parking for all guests." },
+      { q: /airport|transfer/i, a: "Airport transfers can be arranged on request. Please contact us in advance." },
+      { q: /.*/, a: "Sorry, I didn't understand that. Please ask about rooms, amenities, booking, or contact info." }
+    ];
+
+    function toggleChatbot() {
+      const win = document.getElementById('chatbot-window');
+      win.classList.toggle('show');
+      if (win.classList.contains('show')) {
+        setTimeout(()=>document.getElementById('chatbot-input').focus(), 200);
+      }
+    }
+    function sendChatbotMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatbot-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+      addChatbotMsg(msg, 'user');
+      input.value = '';
+      setTimeout(()=>botReply(msg), 400);
+    }
+    function addChatbotMsg(text, who) {
+      const div = document.createElement('div');
+      div.className = 'chatbot-msg ' + who;
+      div.textContent = text;
+      document.getElementById('chatbot-messages').appendChild(div);
+      document.getElementById('chatbot-messages').scrollTop = 9999;
+    }
+    function botReply(msg) {
+      let reply = chatbotKB.find(kb => kb.q.test(msg));
+      addChatbotMsg(reply ? reply.a : chatbotKB[chatbotKB.length-1].a, 'bot');
+    }
+
+    // Optional: greet on open
+    document.getElementById('chatbot-icon').addEventListener('click', function() {
+      const msgs = document.getElementById('chatbot-messages');
+      if (!msgs.innerHTML) {
+        setTimeout(()=>addChatbotMsg("Hi! 👋 How can I help you today?", 'bot'), 300);
+      }
+    });
+  </script>
+</body>
+</html>
